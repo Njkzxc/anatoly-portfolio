@@ -401,19 +401,11 @@ textarea {
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: 150vh;
   overflow: clip;
-  --hero-progress: 0;
 }
 
 .hero__sticky {
-  position: sticky;
-  top: 0;
-  min-height: 100vh;
-  padding: 8.5rem 0 4rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  padding: 8.5rem 0 4.5rem;
 }
 
 /* Фиксированный живой canvas-фон на всю страницу */
@@ -443,8 +435,6 @@ main,
   text-align: center;
   margin-bottom: 3.75rem;
   animation: heroReveal 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  transform: translate3d(0, calc(var(--hero-progress) * -46px), 0);
-  opacity: calc(1 - var(--hero-progress) * 1.1);
 }
 
 .hero__title {
@@ -476,15 +466,6 @@ main,
   gap: 1.25rem;
   align-items: end;
   animation: heroReveal 0.8s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  transform: translate3d(0, calc(var(--hero-progress) * -18px), 0) scale(calc(1 + var(--hero-progress) * 0.03));
-}
-
-.hero__media-strip .media-card:first-child {
-  transform: translate3d(0, calc(var(--hero-progress) * -22px), 0);
-}
-
-.hero__media-strip .media-card:last-child {
-  transform: translate3d(0, calc(var(--hero-progress) * -12px), 0);
 }
 
 .media-card {
@@ -764,6 +745,18 @@ main,
   border-radius: 50%;
   border: 1px solid var(--border-strong);
 }
+
+[data-theme-choice="air-light"] .theme-card__swatches span:nth-child(1) { background: #ffffff; }
+[data-theme-choice="air-light"] .theme-card__swatches span:nth-child(2) { background: #2448f5; }
+[data-theme-choice="air-light"] .theme-card__swatches span:nth-child(3) { background: #0d1117; }
+
+[data-theme-choice="air-night"] .theme-card__swatches span:nth-child(1) { background: #0c0e14; }
+[data-theme-choice="air-night"] .theme-card__swatches span:nth-child(2) { background: #6c85ff; }
+[data-theme-choice="air-night"] .theme-card__swatches span:nth-child(3) { background: #f3f5f9; }
+
+[data-theme-choice="warm-craft"] .theme-card__swatches span:nth-child(1) { background: #faf7f2; }
+[data-theme-choice="warm-craft"] .theme-card__swatches span:nth-child(2) { background: #9a3412; }
+[data-theme-choice="warm-craft"] .theme-card__swatches span:nth-child(3) { background: #1c1917; }
 
 .theme-card__title {
   font-size: var(--fs-lg);

@@ -230,16 +230,6 @@
     const totalScrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     pageProgress = Math.min(1, Math.max(0, window.scrollY / totalScrollable));
 
-    if (heroEl) {
-      if (motionQuery.matches || window.innerWidth <= 860) {
-        heroEl.style.setProperty("--hero-progress", "0");
-      } else {
-        const maxHeroScroll = Math.max(1, heroEl.offsetHeight - window.innerHeight);
-        const heroProg = Math.min(1, Math.max(0, window.scrollY / maxHeroScroll));
-        heroEl.style.setProperty("--hero-progress", heroProg.toFixed(3));
-      }
-    }
-
     if (motionQuery.matches && pageCanvas) {
       drawPageWave(0);
     }
