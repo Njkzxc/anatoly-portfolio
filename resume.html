@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="air-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Резюме — Анатолий, Frontend / Full-stack разработчик</title>
+  <meta name="description" content="Резюме Анатолия: Frontend и Full-stack разработка, проекты на React, Next.js, TypeScript, Fastify и AI." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self';"
+  />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D1117'/%3E%3Cpath d='M16 7L23 24H19.6L18.1 20.2H13.9L12.4 24H9L16 7ZM14.9 17.4H17.1L16 14.3L14.9 17.4Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <script src="theme-init.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="resume-body">
+  <header class="resume-topbar no-print">
+    <div class="container resume-topbar__inner">
+      <a href="index.html" class="btn btn--outline btn--sm">← Назад к портфолио</a>
+      <div class="resume-topbar__actions">
+        <button type="button" class="btn btn--primary btn--sm" id="printResumeBtn">Сохранить в PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="resume-page">
+    <article class="container resume-sheet">
+      <header class="resume-header">
+        <div>
+          <h1 class="resume-name">Анатолий</h1>
+          <p class="resume-role">Frontend / Full-stack разработчик</p>
+          <p class="resume-format">Формат работы: удалённо (гибкий график / проектная занятость)</p>
+        </div>
+
+        <ul class="resume-contacts">
+          <li><strong>Телефон / WhatsApp:</strong> <a href="tel:+77711746924">+7&nbsp;771&nbsp;174&nbsp;69&nbsp;24</a></li>
+          <li><strong>Email:</strong> <a href="#contacts" data-email-link>Написать на почту</a></li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/Njkzxc" target="_blank" rel="noopener noreferrer">github.com/Njkzxc</a></li>
+          <li><strong>Портфолио:</strong> <a href="index.html">anatoly-portfolio</a></li>
+        </ul>
+      </header>
+
+      <section class="resume-section">
+        <h2>О себе</h2>
+        <p>
+          Разрабатываю быстрые, чистые и понятные веб-интерфейсы и full-stack приложения на React, Next.js и TypeScript. Умею доводить продукт от структуры и визуала до рабочего API, безопасности данных и публикации в продакшен. Делаю акцент на аккуратном UI, производительности, адаптивности под мобильные устройства и практической пользе для пользователя.
+        </p>
+      </section>
+
+      <section class="resume-section">
+        <h2>Ключевые навыки</h2>
+        <div class="resume-skills">
+          <div><strong>Frontend:</strong> HTML5, CSS3, JavaScript (ES6+), TypeScript, React 19, Next.js 16 (App Router), Vite, Tailwind CSS v4, Canvas API, TanStack Query</div>
+          <div><strong>Backend и данные:</strong> Node.js, Express 5, Fastify, Drizzle ORM, SQLite, REST API, Zod, Multer</div>
+          <div><strong>AI и безопасность:</strong> Google Gemini API / OpenRouter, Paywall (HMAC-cookie), маскирование персональных данных, защита от prompt-injection, CSP и HTTP-заголовки безопасности</div>
+          <div><strong>Инструменты:</strong> Git, GitHub, Cloudflare Pages, Vercel</div>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Опыт и проекты</h2>
+
+        <div class="resume-item">
+          <div class="resume-item__head">
+            <h3>DocScan AI — AI-сервис проверки договоров (РК и РФ)</h3>
+            <span>Next.js 16 · React 19 · TypeScript · Gemini API · Zod</span>
+          </div>
+          <ul>
+            <li>Реализовал загрузку и разбор PDF, DOCX, TXT и фото/сканов со сжатием изображений на клиенте, а также демо-режим без API-ключа.</li>
+            <li>Настроил маскирование персональных данных до отправки текста в модель и защиту от prompt-injection внутри текста договора.</li>
+            <li>Построил API-слой (/api/analyze, /api/paywall, /api/health) и серверный Paywall с подписанной HMAC-cookie квотой и промокодами.</li>
+          </ul>
+        </div>
+
+        <div class="resume-item">
+          <div class="resume-item__head">
+            <h3>Шеф-Панель — система кухонного учёта для ресторанов (HoReCa)</h3>
+            <span>React 19 · TypeScript · Vite · Fastify · Drizzle ORM · SQLite</span>
+          </div>
+          <ul>
+            <li>Разработал интерфейс и серверную часть для ведения технологических карт (ТТК), меню, инвентаризации и расчёта себестоимости.</li>
+            <li>Спроектировал REST API на Fastify с валидацией на Zod и локальной базой SQLite, интегрировал ИИ-помощника шефа.</li>
+          </ul>
+        </div>
+
+        <div class="resume-item">
+          <div class="resume-item__head">
+            <h3>Pushkin Library Redesign — редизайн сайта библиотеки</h3>
+            <span>Информационная архитектура · HTML5 · CSS3 · JavaScript</span>
+          </div>
+          <ul>
+            <li>Переработал навигацию из 9 разделов в понятную структуру с акцентом на электронный каталог и запись читателей.</li>
+            <li>Подготовил адаптивную вёрстку с поддержкой трёх языков (KZ / RU / EN).</li>
+          </ul>
+        </div>
+
+        <div class="resume-item">
+          <div class="resume-item__head">
+            <h3>Design Diary — дневник дизайн-проектов</h3>
+            <span>React 19 · Vite · Express 5 · Multer</span>
+          </div>
+          <ul>
+            <li>Реализовал хронологическую ленту этапов проектов с загрузкой визуальных материалов на сервер и хранением истории решений.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-section resume-two-col">
+        <div>
+          <h2>Обучение и курсы</h2>
+          <ul class="resume-list">
+            <li>Skillbox — курс по программированию</li>
+            <li>Skillbox — курс по нейросетям</li>
+            <li>Кибербезопасность — в процессе обучения</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Языки</h2>
+          <ul class="resume-list">
+            <li>Русский — свободно</li>
+            <li>Английский — базовый уровень (чтение документации со словарём)</li>
+          </ul>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script src="resume.js"></script>
+</body>
+</html>
