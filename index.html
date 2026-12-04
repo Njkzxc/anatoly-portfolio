@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="air-light" data-mode="showcase">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анатолий — фронтенд-разработчик</title>
+  <meta name="description" content="Портфолио фронтенд-разработчика Анатолия: реальные веб-сервисы и живая демо-витрина, на которой можно примерить ваш продукт и стиль." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:title" content="Анатолий — фронтенд-разработчик" />
+  <meta property="og:description" content="Сайты и веб-сервисы под ключ. Посмотрите кейсы и примерьте формат витрины под ваш бизнес." />
+  <meta property="og:type" content="website" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:;"
+  />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D1117'/%3E%3Cpath d='M16 7L23 24H19.6L18.1 20.2H13.9L12.4 24H9L16 7ZM14.9 17.4H17.1L16 14.3L14.9 17.4Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <script src="theme-init.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas class="page-wave-canvas" id="pageWaveCanvas" aria-hidden="true"></canvas>
+  <a href="#main-content" class="skip-link">Перейти к содержимому</a>
+
+  <!-- Полноширинный навбар в стиле Air -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="brand">
+        <span class="brand__name">Анатолий</span>
+        <span class="brand__role">Frontend</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#cases" class="nav__link">Кейсы</a>
+        <a href="#showcase" class="nav__link">Витрина</a>
+        <a href="#style-lab" class="nav__link">Ваш стиль</a>
+        <a href="#process" class="nav__link">Процесс</a>
+        <a href="#faq" class="nav__link">Вопросы</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="tel:+77711746924" class="nav__phone">+7&nbsp;771&nbsp;174&nbsp;69&nbsp;24</a>
+        <button type="button" class="btn btn--primary btn--sm" data-open-contact="Обсудить проект">
+          Связаться со мной
+        </button>
+        <button
+          type="button"
+          class="burger"
+          id="burgerBtn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu__inner">
+        <a href="#cases" class="mobile-menu__link">Кейсы</a>
+        <a href="#showcase" class="mobile-menu__link">Демо-витрина</a>
+        <a href="#style-lab" class="mobile-menu__link">Ваш стиль</a>
+        <a href="#process" class="mobile-menu__link">Процесс работы</a>
+        <a href="#faq" class="mobile-menu__link">Частые вопросы</a>
+        <a href="tel:+77711746924" class="mobile-menu__phone">+7&nbsp;771&nbsp;174&nbsp;69&nbsp;24</a>
+        <button type="button" class="btn btn--primary btn--full" data-open-contact="Заявка из меню">
+          Связаться со мной
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero: короткий sticky-скролл глубины и 3 продуктовых медиа с glass UI -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__sticky">
+        <div class="container hero__container">
+        <div class="hero__intro">
+          <h1 class="hero__title" id="hero-title">
+            Сайты и веб-сервисы с&nbsp;чистой архитектурой
+          </h1>
+          <p class="hero__subtitle">
+            Меня зовут Анатолий, я&nbsp;фронтенд-разработчик. Ниже&nbsp;— живая витрина, на&nbsp;которой вы&nbsp;можете сразу представить свои товары, услуги и&nbsp;акции.
+          </p>
+          <div class="hero__cta">
+            <button type="button" class="btn btn--primary btn--lg" data-open-contact="Заказать сайт">
+              Связаться со мной
+            </button>
+            <a href="#cases" class="btn btn--outline btn--lg">
+              Смотреть кейсы
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__media-strip" aria-label="Примеры продуктовых карточек">
+          <article class="media-card">
+            <img src="assets/product-speaker.jpg" alt="Минималистичная настольная колонка из матового алюминия" class="media-card__img" />
+            <div class="media-card__glass">
+              <div class="glass-row">
+                <span class="glass-badge">В наличии</span>
+                <span class="glass-price">18&nbsp;900&nbsp;₽</span>
+              </div>
+              <div class="glass-title">Акустика Studio One</div>
+              <div class="glass-meta">Карточка товара с быстрым заказом</div>
+            </div>
+          </article>
+
+          <article class="media-card media-card--tall">
+            <img src="assets/about-workspace.jpg" alt="Светлое рабочее место дизайнера и разработчика с ноутбуком" class="media-card__img" />
+            <div class="media-card__glass">
+              <div class="glass-row">
+                <span class="glass-badge">Портфолио</span>
+                <span class="glass-price">3–7 дней</span>
+              </div>
+              <div class="glass-title">Разработка под ключ</div>
+              <div class="glass-meta">От прототипа до приёма заявок</div>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <img src="assets/product-mug.jpg" alt="Матовая термокружка на травертине в мягком утреннем свете" class="media-card__img" />
+            <div class="media-card__glass">
+              <div class="glass-row">
+                <span class="glass-badge glass-badge--accent">−20%</span>
+                <span class="glass-price">3&nbsp;400&nbsp;₽</span>
+              </div>
+              <div class="glass-title">Термокружка Slate</div>
+              <div class="glass-meta">Акционная позиция в каталоге</div>
+            </div>
+          </article>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Гигантский типографический акцент -->
+    <section class="statement" aria-hidden="true">
+      <div class="container">
+        <div class="statement__word">ПРОДУМАННЫЙ</div>
+        <div class="statement__sub">ИНТЕРФЕЙС, КОТОРЫЙ РАБОТАЕТ НА ДОВЕРИЕ</div>
+      </div>
+    </section>
+
+    <!-- Обо мне и стек -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__photo-wrap">
+          <img src="assets/about-workspace.jpg" alt="Рабочее пространство разработчика Анатолия" class="about__photo" loading="lazy" />
+        </div>
+
+        <div class="about__content">
+          <div class="blueprint-hint" data-hint>Блок «Обо мне»: знакомство с разработчиком и стек технологий</div>
+          <h2 class="section-title">Привет, я Анатолий</h2>
+          <p class="section-desc about__lead">
+            Проектирую и верстаю интерфейсы: от лаконичных коммерческих сайтов до полноценных веб-сервисов с ИИ и серверной логикой.
+          </p>
+          <p class="about__text">
+            Эта страница задумана как двойная демонстрация. С одной стороны, вы видите мои реальные проекты и подход к коду. С другой — готовую коммерческую витрину, чтобы сразу оценить, как на таком сайте будут смотреться ваши товары, акции и ответы клиентам.
+          </p>
+
+          <div class="stack-block">
+            <h3 class="stack-block__title">Основной стек</h3>
+            <ul class="stack-list">
+              <li>HTML5 / CSS3</li>
+              <li>JavaScript / TypeScript</li>
+              <li>React 19 / Next.js</li>
+              <li>Vite</li>
+              <li>Tailwind CSS</li>
+              <li>Node.js / Fastify</li>
+              <li>SQLite / Drizzle ORM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Реальные кейсы -->
+    <section class="section cases" id="cases">
+      <div class="container">
+        <div class="blueprint-hint" data-hint>Блок «Кейсы»: реальные проекты из портфолио</div>
+
+        <div class="section-head">
+          <h2 class="section-title">Реальные проекты</h2>
+          <p class="section-desc">
+            Несколько систем и редизайнов, над которыми я работал: от юридического анализа документов до учёта на кухне ресторана.
+          </p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <div class="case-card__top">
+              <span class="case-card__tag">AI-сервис · Next.js 16</span>
+              <h3 class="case-card__title">DocScan AI</h3>
+            </div>
+            <p class="case-card__desc">
+              Сервис проверки договоров для права РК и РФ: находит скрытые риски, штрафы и кабальные условия, маскирует персональные данные перед отправкой в модель и защищает от prompt-injection.
+            </p>
+            <div class="case-card__meta">Next.js, React 19, TypeScript, Tailwind v4, Gemini API</div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-card__top">
+              <span class="case-card__tag">Full-stack · HoReCa</span>
+              <h3 class="case-card__title">Шеф-Панель</h3>
+            </div>
+            <p class="case-card__desc">
+              Система кухонного учёта, технологических карт (ТТК), меню и инвентаризации для ресторанов с встроенным ИИ-помощником шефа и расчётом себестоимости.
+            </p>
+            <div class="case-card__meta">React 19, TypeScript, Vite, Fastify, Drizzle ORM, SQLite</div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-card__top">
+              <span class="case-card__tag">Редизайн · Культура</span>
+              <h3 class="case-card__title">Pushkin Library Redesign</h3>
+            </div>
+            <p class="case-card__desc">
+              Полная переработка структуры официального сайта библиотеки им. А.С. Пушкина: упрощение навигации по 9 разделам, поддержка трёх языков (KZ / RU / EN) и электронный каталог.
+            </p>
+            <div class="case-card__meta">Информационная архитектура, CSS/JS, адаптивная вёрстка</div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-card__top">
+              <span class="case-card__tag">Веб-приложение · Express</span>
+              <h3 class="case-card__title">Design Diary</h3>
+            </div>
+            <p class="case-card__desc">
+              Рабочий дневник для фиксации этапов дизайн-проектов, загрузки визуальных материалов и хранения истории решений в единой ленте.
+            </p>
+            <div class="case-card__meta">React 19, Vite, Express 5, Multer</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция «Ваш стиль» (переключатель темы + подсказки структуры) -->
+    <section class="section style-lab" id="style-lab">
+      <div class="container">
+        <div class="blueprint-hint" data-hint>Блок «Ваш стиль»: переключение палитры под ваш бренд</div>
+
+        <div class="section-head section-head--split">
+          <div>
+            <h2 class="section-title">Ваш стиль — в одном клике</h2>
+            <p class="section-desc">
+              Переключите оформление страницы, чтобы увидеть, как одна и та же структура адаптируется под разный характер бизнеса.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="mode-toggle"
+            id="modeToggle"
+            aria-pressed="false"
+          >
+            <span class="mode-toggle__dot" aria-hidden="true"></span>
+            <span>Подсказки структуры</span>
+          </button>
+        </div>
+
+        <div class="theme-grid" id="themeGroup">
+          <button type="button" class="theme-card is-active" data-theme-choice="air-light" aria-pressed="true">
+            <div class="theme-card__swatches" aria-hidden="true">
+              <span style="background:#FFFFFF"></span>
+              <span style="background:#2448F5"></span>
+              <span style="background:#0D1117"></span>
+            </div>
+            <div class="theme-card__title">Светлая студия</div>
+            <div class="theme-card__desc">Чистый белый фон и глубокий синий акцент — универсально для большинства ниш.</div>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-choice="air-night" aria-pressed="false">
+            <div class="theme-card__swatches" aria-hidden="true">
+              <span style="background:#0C0E14"></span>
+              <span style="background:#6C85FF"></span>
+              <span style="background:#F3F5F9"></span>
+            </div>
+            <div class="theme-card__title">Ночной эфир</div>
+            <div class="theme-card__desc">Сдержанная тёмная палитра для IT-продуктов, гаджетов и цифровых сервисов.</div>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-choice="warm-craft" aria-pressed="false">
+            <div class="theme-card__swatches" aria-hidden="true">
+              <span style="background:#FAF7F2"></span>
+              <span style="background:#9A3412"></span>
+              <span style="background:#1C1917"></span>
+            </div>
+            <div class="theme-card__title">Тёплый крафт</div>
+            <div class="theme-card__desc">Натуральные оттенки бумаги и терракоты для дизайна, интерьеров и кофеен.</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Демо-витрина товаров и услуг -->
+    <section class="section showcase" id="showcase">
+      <div class="container">
+        <div class="blueprint-hint" data-hint>Блок «Витрина»: ваши товары, услуги или пакеты с фильтрацией</div>
+
+        <div class="section-head section-head--split">
+          <div>
+            <h2 class="section-title">Так на сайте лежат товары и услуги</h2>
+            <p class="section-desc">
+              Чистая сетка каталога с быстрой фильтрацией по категориям и понятной ценой.
+            </p>
+          </div>
+
+          <div class="filter-bar" id="filterBar">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Всё</button>
+            <button type="button" class="filter-btn" data-filter="product" aria-pressed="false">Товары</button>
+            <button type="button" class="filter-btn" data-filter="service" aria-pressed="false">Услуги</button>
+            <button type="button" class="filter-btn" data-filter="bundle" aria-pressed="false">Пакеты</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid">
+          <article class="item-card" data-category="product">
+            <div class="item-card__media">
+              <img src="assets/product-speaker.jpg" alt="Умная настольная колонка Studio One" loading="lazy" />
+              <span class="item-badge">Хит</span>
+            </div>
+            <div class="item-card__body">
+              <div class="item-card__category">Товар</div>
+              <h3 class="item-card__title">Акустика Studio One</h3>
+              <p class="item-card__text">Корпус из анодированного алюминия, чистый звук и подключение по Bluetooth 5.3.</p>
+              <div class="item-card__footer">
+                <div class="item-price">
+                  <span class="item-price__now">18&nbsp;900&nbsp;₽</span>
+                </div>
+                <button type="button" class="btn btn--outline btn--sm" data-open-contact="Обсудить такой каталог товаров">
+                  Хочу такой блок
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="item-card" data-category="product">
+            <div class="item-card__media">
+              <img src="assets/product-mug.jpg" alt="Матовая термокружка Slate" loading="lazy" />
+              <span class="item-badge">−20%</span>
+            </div>
+            <div class="item-card__body">
+              <div class="item-card__category">Товар</div>
+              <h3 class="item-card__title">Термокружка Slate</h3>
+              <p class="item-card__text">Двойные стенки из стали, матовое покрытие и сохранение температуры до 8 часов.</p>
+              <div class="item-card__footer">
+                <div class="item-price">
+                  <span class="item-price__now">3&nbsp;400&nbsp;₽</span>
+                  <span class="item-price__old">4&nbsp;250&nbsp;₽</span>
+                </div>
+                <button type="button" class="btn btn--outline btn--sm" data-open-contact="Обсудить карточку со скидкой">
+                  Хочу такой блок
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="item-card" data-category="service">
+            <div class="item-card__media">
+              <img src="assets/about-workspace.jpg" alt="Разработка и запуск сайта под ключ" loading="lazy" />
+            </div>
+            <div class="item-card__body">
+              <div class="item-card__category">Услуга</div>
+              <h3 class="item-card__title">Лендинг или витрина под ключ</h3>
+              <p class="item-card__text">Проектирование структуры, адаптивная вёрстка, подключение формы и перенос на ваш домен.</p>
+              <div class="item-card__footer">
+                <div class="item-price">
+                  <span class="item-price__now">от&nbsp;25&nbsp;000&nbsp;₽</span>
+                </div>
+                <button type="button" class="btn btn--outline btn--sm" data-open-contact="Лендинг или витрина под ключ">
+                  Связаться со мной
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="item-card" data-category="bundle">
+            <div class="item-card__media item-card__media--tone">
+              <span class="item-visual-label">Веб-сервис</span>
+            </div>
+            <div class="item-card__body">
+              <div class="item-card__category">Пакет</div>
+              <h3 class="item-card__title">Веб-приложение с базой и ИИ</h3>
+              <p class="item-card__text">Личный кабинет, фильтрация, интеграция с внешним API и админ-панель под ваши задачи.</p>
+              <div class="item-card__footer">
+                <div class="item-price">
+                  <span class="item-price__now">от&nbsp;60&nbsp;000&nbsp;₽</span>
+                </div>
+                <button type="button" class="btn btn--outline btn--sm" data-open-contact="Разработка веб-приложения">
+                  Связаться со мной
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Спокойный блок акции без фейковых таймеров -->
+        <div class="promo-strip">
+          <div class="promo-strip__content">
+            <span class="promo-strip__tag">Ваша акция · до конца месяца</span>
+            <h3 class="promo-strip__title">Бесплатный разбор вашего текущего сайта или прототип первого экрана</h3>
+            <p class="promo-strip__text">
+              Покажу на макете, как можно упростить подачу и выделить ваш продукт, ещё до начала основной разработки.
+            </p>
+          </div>
+          <button type="button" class="btn btn--primary btn--lg" data-open-contact="Запрос на разбор или прототип">
+            Связаться со мной
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Процесс работы (4 шага с последовательной нумерацией) -->
+    <section class="section process" id="process">
+      <div class="container">
+        <div class="blueprint-hint" data-hint>Блок «Процесс»: понятные этапы работы с вами</div>
+
+        <div class="section-head">
+          <h2 class="section-title">Как строится работа</h2>
+          <p class="section-desc">Прозрачный маршрут без лишних созвонов и размытых сроков.</p>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-step">
+            <span class="process-step__num">01</span>
+            <h3>Бриф и задача</h3>
+            <p>Определяем цель сайта, аудиторию и список материалов, которые у вас уже есть.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-step__num">02</span>
+            <h3>Структура и стиль</h3>
+            <p>Согласовываем порядок секций, палитру и первый экран до написания основного кода.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-step__num">03</span>
+            <h3>Разработка</h3>
+            <p>Собираю чистый, быстрый фронтенд, адаптирую под смартфоны и подключаю приём заявок.</p>
+          </li>
+          <li class="process-step">
+            <span class="process-step__num">04</span>
+            <h3>Запуск</h3>
+            <p>Передаю готовый проект, помогаю с доменом и остаюсь на связи по доработкам.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Частые вопросы -->
+    <section class="section faq" id="faq">
+      <div class="container faq__layout">
+        <div class="faq__intro">
+          <div class="blueprint-hint" data-hint>Блок «FAQ»: ответы на типичные вопросы ваших клиентов</div>
+          <h2 class="section-title">Частые вопросы</h2>
+          <p class="section-desc">
+            Сюда удобно вынести вопросы о доставке, оплате, гарантии или условиях вашей услуги.
+          </p>
+          <button type="button" class="btn btn--outline" data-open-contact="Вопрос из раздела FAQ">
+            Связаться со мной
+          </button>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-ans-1">
+              <span>Можно ли заменить весь контент на мои товары и фото?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-ans-1">
+              <p>Да. Структура собирается под ваши тексты, фотографии, категории и контакты. При необходимости подключу удобную админ-панель для самостоятельного обновления.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
+              <span>Как устроена мобильная версия сайта?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-ans-2" hidden>
+              <p>Макет адаптируется под все экраны от 320px до широких мониторов: навигация переходит в удобное меню, а карточки и формы не требуют масштабирования.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
+              <span>Куда приходят заявки с формы обратной связи?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-ans-3" hidden>
+              <p>Заявки можно направлять на вашу электронную почту, в Telegram-бота, WhatsApp или CRM-систему — в зависимости от того, как вам удобнее обрабатывать обращения.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
+              <span>Что нужно от меня для старта работы?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="faq-ans-4" hidden>
+              <p>Достаточно коротко описать ваш продукт или услугу и скинуть ссылки на сайты, которые вам нравятся визуально. Всё остальное мы соберём вместе на первом созвоне или в переписке.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-box__info">
+            <h2 class="section-title">Обсудим ваш проект</h2>
+            <p class="section-desc">
+              Напишите мне напрямую или заполните форму — сформируется готовое сообщение для отправки в WhatsApp или на почту.
+            </p>
+            <div class="contact-links">
+              <a href="tel:+77711746924" class="contact-chip">+7&nbsp;771&nbsp;174&nbsp;69&nbsp;24</a>
+              <a href="#contact" class="contact-chip" data-email-link>Написать на почту</a>
+              <a href="https://wa.me/77711746924" target="_blank" rel="noopener noreferrer" class="contact-chip">WhatsApp</a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="inlineContactForm" novalidate>
+            <input type="text" name="company_website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="form-row">
+              <label class="field">
+                <span>Ваше имя</span>
+                <input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Например, Алексей" required />
+              </label>
+              <label class="field">
+                <span>Телефон или Telegram</span>
+                <input type="text" name="contact" autocomplete="tel" spellcheck="false" maxlength="80" placeholder="+7 777 000 00 00" required />
+              </label>
+            </div>
+            <label class="field">
+              <span>О задаче</span>
+              <textarea name="message" rows="3" maxlength="1000" placeholder="Коротко опишите ваш товар, услугу или идею сайта…"></textarea>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary btn--lg">Отправить на почту</button>
+              <button type="button" class="btn btn--outline btn--lg" data-send-whatsapp="inlineContactForm">Написать в WhatsApp</button>
+            </div>
+            <p class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Полноценный 4-колоночный футер в стиле Air -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand-col">
+          <a href="#top" class="brand">
+            <span class="brand__name">Анатолий</span>
+          </a>
+          <p class="footer__tagline">
+            Фронтенд-разработка, интерфейсы и веб-сервисы под ключ.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4>Навигация</h4>
+          <a href="#about">Обо мне</a>
+          <a href="#cases">Реальные кейсы</a>
+          <a href="#process">Процесс работы</a>
+          <a href="#faq">Частые вопросы</a>
+        </div>
+
+        <div class="footer__col">
+          <h4>Демо-витрина</h4>
+          <a href="#showcase">Каталог и услуги</a>
+          <a href="#style-lab">Выбор стиля</a>
+          <a href="#contact">Обсудить проект</a>
+        </div>
+
+        <div class="footer__col">
+          <h4>Контакты</h4>
+          <a href="tel:+77711746924">+7&nbsp;771&nbsp;174&nbsp;69&nbsp;24</a>
+          <a href="#contact" data-email-link>Написать на почту</a>
+          <a href="https://wa.me/77711746924" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span id="currentYear">2026</span> Анатолий. Все права защищены.</span>
+        <span>Сделано с вниманием к деталям</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно «Связаться со мной» -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" data-close-modal aria-label="Закрыть окно">✕</button>
+      <h3 class="modal__title" id="modalTitle">Связаться со мной</h3>
+      <p class="modal__subtitle" id="modalContext">Оставьте контакты — обсудим задачу и сроки.</p>
+
+      <form class="contact-form" id="modalContactForm" novalidate>
+        <input type="text" name="company_website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="field">
+          <span>Ваше имя</span>
+          <input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Как к вам обращаться?" required />
+        </label>
+        <label class="field">
+          <span>Телефон или мессенджер</span>
+          <input type="text" name="contact" autocomplete="tel" spellcheck="false" maxlength="80" placeholder="+7 771 … или @username" required />
+        </label>
+        <label class="field">
+          <span>Комментарий</span>
+          <textarea name="message" rows="3" maxlength="1000" placeholder="Расскажите пару слов о вашем проекте…"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary btn--lg btn--full">Отправить на почту</button>
+          <button type="button" class="btn btn--outline btn--lg btn--full" data-send-whatsapp="modalContactForm">Отправить в WhatsApp</button>
+        </div>
+        <p class="form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
