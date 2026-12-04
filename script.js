@@ -559,4 +559,168 @@
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
+
+  /* ------------------------------------------------------------------------
+     10. Case Presentation Modal (DocScan AI & other portfolio projects)
+     ------------------------------------------------------------------------ */
+  const CASE_DETAILS = {
+    docscan: {
+      tag: "AI-сервис · Next.js 16",
+      title: "DocScan AI",
+      lead: "Веб-сервис на базе ИИ, который за секунды проверяет договоры по праву РК и РФ, находит скрытые риски и предлагает безопасные формулировки правок.",
+      problem:
+        "Обычный человек или малый бизнес часто подписывает договоры аренды, подряда или поставки без юриста. DocScan AI даёт быструю первичную проверку до подписи и переводит юридический язык на понятный.",
+      steps: [
+        "Загрузка PDF, DOCX, TXT или фото/сканов (сжатие изображений происходит прямо в браузере), плюс демо-режим без API-ключа.",
+        "Выбор юрисдикции (РК или РФ) и стороны сделки для точной настройки анализа.",
+        "Разбор рисков, штрафов и кабальных пунктов с готовыми формулировками для замены.",
+        "Серверный Paywall с подписанной HMAC-cookie квотой, промокодами и Pro-доступом.",
+      ],
+      tech: [
+        "Автоматическое маскирование персональных данных до отправки текста в нейросеть.",
+        "Защита от prompt-injection внутри текста самого договора.",
+        "API-эндпоинты /api/analyze, /api/paywall и /api/health со строгой Zod-валидацией.",
+      ],
+      stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Google Gemini API", "Zod", "Mammoth"],
+    },
+    chef: {
+      tag: "Full-stack · HoReCa",
+      title: "Шеф-Панель",
+      lead: "Система кухонного учёта, технологических карт (ТТК), меню, инвентаризации и встроенного ИИ-Шефа для ресторанов.",
+      problem:
+        "На кухне ресторана сложно держать актуальные цены продуктов, себестоимость блюд и остатки в таблицах. Система объединяет учёт, калькуляции и ИИ-подсказки в одном интерфейсе.",
+      steps: [
+        "Ведение базы ингредиентов и автоматический расчёт себестоимости по техкартам (ТТК).",
+        "Управление меню, наценкой и маржинальностью в реальном времени.",
+        "Быстрая инвентаризация и списание без ручных ошибок.",
+        "Встроенный ИИ-Шеф для генерации идей блюд и оптимизации остатков.",
+      ],
+      tech: [
+        "Лёгкий и быстрый API на Fastify + Drizzle ORM поверх SQLite.",
+        "Кеширование и синхронизация состояния через TanStack Query.",
+        "Единая схема валидации данных между клиентом и сервером на Zod.",
+      ],
+      stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "Fastify", "Drizzle ORM", "SQLite"],
+    },
+    pushkin: {
+      tag: "Редизайн · Культура",
+      title: "Pushkin Library Redesign",
+      lead: "Полная переработка информационной архитектуры и интерфейса официального сайта библиотеки им. А.С. Пушкина.",
+      problem:
+        "Старый сайт имел перегруженное меню из 9 разделов и сложную навигацию, из-за чего читатели с трудом находили электронный каталог и график работы.",
+      steps: [
+        "Аудит существующей структуры и пересборка дерева разделов.",
+        "Проектирование единой навигации для трёх языковых версий (KZ / RU / EN).",
+        "Вынесение ключевых сценариев (запись читателя, электронный каталог, график) на первый план.",
+      ],
+      tech: [
+        "Семантическая, доступная вёрстка с адаптацией под мобильные устройства.",
+        "Аккуратная работа с многоязычным контентом без дублирования шаблонов.",
+      ],
+      stack: ["Информационная архитектура", "HTML5", "CSS3", "JavaScript"],
+    },
+    diary: {
+      tag: "Веб-приложение · Express",
+      title: "Design Diary",
+      lead: "Рабочий дневник для фиксации этапов дизайн-проектов, загрузки визуальных материалов и истории решений.",
+      problem:
+        "В дизайн-проектах правки и скриншоты часто теряются в мессенджерах. Приложение собирает этапы и файлы в хронологическую ленту.",
+      steps: [
+        "Создание записей по этапам проекта с прикреплением изображений.",
+        "Просмотр хронологии изменений и принятых дизайн-решений.",
+        "Хранение загруженных материалов и метаданных на сервере.",
+      ],
+      tech: [
+        "Загрузка файлов через Multer на Express 5.",
+        "Быстрый клиентский интерфейс на React 19 и Vite.",
+      ],
+      stack: ["React 19", "Vite", "Express 5", "Multer", "Node.js"],
+    },
+  };
+
+  const caseModal = document.getElementById("caseModal");
+  const caseTagEl = document.getElementById("caseModalTag");
+  const caseTitleEl = document.getElementById("caseModalTitle");
+  const caseLeadEl = document.getElementById("caseModalLead");
+  const caseProblemEl = document.getElementById("caseModalProblem");
+  const caseStepsEl = document.getElementById("caseModalSteps");
+  const caseTechEl = document.getElementById("caseModalTech");
+  const caseStackEl = document.getElementById("caseModalStack");
+  const caseCtaBtn = document.getElementById("caseModalCta");
+  let lastCaseTrigger = null;
+  let activeCaseTitle = "";
+
+  function fillList(container, items) {
+    if (!container) return;
+    container.textContent = "";
+    items.forEach((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      container.appendChild(li);
+    });
+  }
+
+  function openCaseModal(caseId, triggerEl) {
+    const data = CASE_DETAILS[caseId];
+    if (!caseModal || !data) return;
+
+    lastCaseTrigger = triggerEl || null;
+    activeCaseTitle = data.title;
+
+    if (caseTagEl) caseTagEl.textContent = data.tag;
+    if (caseTitleEl) caseTitleEl.textContent = data.title;
+    if (caseLeadEl) caseLeadEl.textContent = data.lead;
+    if (caseProblemEl) caseProblemEl.textContent = data.problem;
+
+    fillList(caseStepsEl, data.steps);
+    fillList(caseTechEl, data.tech);
+
+    if (caseStackEl) {
+      caseStackEl.textContent = "";
+      data.stack.forEach((techName) => {
+        const span = document.createElement("span");
+        span.textContent = techName;
+        caseStackEl.appendChild(span);
+      });
+    }
+
+    caseModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    const closeBtn = caseModal.querySelector(".modal__close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeCaseModal() {
+    if (!caseModal) return;
+    caseModal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastCaseTrigger && typeof lastCaseTrigger.focus === "function") {
+      lastCaseTrigger.focus();
+      lastCaseTrigger = null;
+    }
+  }
+
+  document.querySelectorAll("[data-open-case]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openCaseModal(btn.dataset.openCase, btn);
+    });
+  });
+
+  document.querySelectorAll("[data-close-case]").forEach((btn) => {
+    btn.addEventListener("click", closeCaseModal);
+  });
+
+  if (caseCtaBtn) {
+    caseCtaBtn.addEventListener("click", () => {
+      const title = activeCaseTitle;
+      closeCaseModal();
+      openModal(`Похожий проект (${title})`, lastCaseTrigger);
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && caseModal && !caseModal.hidden) {
+      closeCaseModal();
+    }
+  });
 })();

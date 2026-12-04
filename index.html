@@ -202,7 +202,10 @@
             <p class="case-card__desc">
               Сервис проверки договоров для права РК и РФ: находит скрытые риски, штрафы и кабальные условия, маскирует персональные данные перед отправкой в модель и защищает от prompt-injection.
             </p>
-            <div class="case-card__meta">Next.js, React 19, TypeScript, Tailwind v4, Gemini API</div>
+            <div class="case-card__footer">
+              <div class="case-card__meta">Next.js, React 19, TypeScript, Tailwind v4, Gemini API</div>
+              <button type="button" class="btn btn--outline btn--sm" data-open-case="docscan">Подробнее о кейсе</button>
+            </div>
           </article>
 
           <article class="case-card">
@@ -213,7 +216,10 @@
             <p class="case-card__desc">
               Система кухонного учёта, технологических карт (ТТК), меню и инвентаризации для ресторанов с встроенным ИИ-помощником шефа и расчётом себестоимости.
             </p>
-            <div class="case-card__meta">React 19, TypeScript, Vite, Fastify, Drizzle ORM, SQLite</div>
+            <div class="case-card__footer">
+              <div class="case-card__meta">React 19, TypeScript, Vite, Fastify, Drizzle ORM, SQLite</div>
+              <button type="button" class="btn btn--outline btn--sm" data-open-case="chef">Подробнее о кейсе</button>
+            </div>
           </article>
 
           <article class="case-card">
@@ -224,7 +230,10 @@
             <p class="case-card__desc">
               Полная переработка структуры официального сайта библиотеки им. А.С. Пушкина: упрощение навигации по 9 разделам, поддержка трёх языков (KZ / RU / EN) и электронный каталог.
             </p>
-            <div class="case-card__meta">Информационная архитектура, CSS/JS, адаптивная вёрстка</div>
+            <div class="case-card__footer">
+              <div class="case-card__meta">Информационная архитектура, CSS/JS, адаптивная вёрстка</div>
+              <button type="button" class="btn btn--outline btn--sm" data-open-case="pushkin">Подробнее о кейсе</button>
+            </div>
           </article>
 
           <article class="case-card">
@@ -235,7 +244,10 @@
             <p class="case-card__desc">
               Рабочий дневник для фиксации этапов дизайн-проектов, загрузки визуальных материалов и хранения истории решений в единой ленте.
             </p>
-            <div class="case-card__meta">React 19, Vite, Express 5, Multer</div>
+            <div class="case-card__footer">
+              <div class="case-card__meta">React 19, Vite, Express 5, Multer</div>
+              <button type="button" class="btn btn--outline btn--sm" data-open-case="diary">Подробнее о кейсе</button>
+            </div>
           </article>
         </div>
       </div>
@@ -624,6 +636,39 @@
         </div>
         <p class="form-status" aria-live="polite"></p>
       </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно микро-презентации кейса -->
+  <div class="modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle" hidden>
+    <div class="modal__backdrop" data-close-case></div>
+    <div class="modal__dialog modal__dialog--wide">
+      <button type="button" class="modal__close" data-close-case aria-label="Закрыть окно">✕</button>
+      <span class="case-card__tag" id="caseModalTag"></span>
+      <h3 class="modal__title" id="caseModalTitle"></h3>
+      <p class="case-modal__lead" id="caseModalLead"></p>
+
+      <div class="case-modal__section">
+        <h4>Какую задачу решает</h4>
+        <p id="caseModalProblem"></p>
+      </div>
+
+      <div class="case-modal__section">
+        <h4>Как устроена работа</h4>
+        <ol class="case-modal__steps" id="caseModalSteps"></ol>
+      </div>
+
+      <div class="case-modal__section">
+        <h4>Инженерные детали</h4>
+        <ul class="case-modal__bullets" id="caseModalTech"></ul>
+      </div>
+
+      <div class="case-modal__footer">
+        <div class="case-modal__chips" id="caseModalStack"></div>
+        <button type="button" class="btn btn--primary btn--lg" id="caseModalCta">
+          Обсудить похожий проект
+        </button>
+      </div>
     </div>
   </div>
 
